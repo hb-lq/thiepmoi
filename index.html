@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp mời cưới (Nhà Gái) - Lâm Thị Quy & Tô Hữu Bằng</title>
+  <title>Thiệp mời cưới - Tô Hữu Bằng & Lâm Thị Quy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -270,11 +270,18 @@
     }
 
     .couple-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.1rem;
-      color: var(--rose-dark);
+      font-family: 'Great Vibes', cursive; /* Giữ nguyên phông chữ viết tay mềm mại */
+      font-size: 2.65rem;                  /* Giữ nguyên cỡ chữ lớn */
+      color: var(--rose-dark, #9e475d);    /* Giữ nguyên màu hồng đậm */
+      font-weight: 400;
       line-height: 1.25;
-      margin: 8px 0 14px;
+      display: flex;
+      flex-direction: column;              /* Tách thành 3 dòng dọc */
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      margin: 14px 0;
     }
 
     @media (max-width: 560px) {
@@ -284,9 +291,10 @@
     }
 
     .couple-amp {
-      font-size: 2.2rem;
-      color: var(--gold-accent);
-      margin: 0 8px;
+      display: block;
+      font-size: 1.8rem; /* Chỉnh kích thước biểu tượng hoặc chữ & ở giữa */
+      line-height: 1;
+      margin: 2px 0;
     }
 
     .invite-quote {
@@ -453,49 +461,60 @@
       margin-top: 14px;
     }
 
-    .qr-single-card {
-      background: #FFF9FA;
-      border: 1.5px solid #F0D2D9;
-      border-radius: 22px;
-      padding: 24px 18px;
-      max-width: 340px;
-      margin: 16px auto 0;
-    }
-
+   .qr-single-card {
+     display: flex !important;
+     flex-direction: column !important;
+     align-items: center !important;
+     text-align: center;
+     gap: 12px;
+     padding: 20px 15px;
+     width: 100%;
+     box-sizing: border-box;
+   }
+    
     .qr-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
       font-weight: 700;
       color: var(--rose-dark);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
-
+    
+    /* Sửa khung chứa để tự động co giãn theo nội dung thay vì cố định 210x225px */
     .qr-img-wrap {
-      width: 210px;
-      height: 225px;
-      margin: 0 auto 14px;
+      width: 100% !important;
+      max-width: 290px !important;
+      height: auto !important;
+      margin: 0 auto !important;
       background: #fff;
       border: 1.5px solid #EBC2CC;
       border-radius: 16px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      padding: 18px 14px !important;
+      display: flex !important;
+      flex-direction: column !important; /* Bắt buộc xếp dọc cả ảnh, chữ và nút bấm */
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px;
+      box-sizing: border-box;
+      overflow: visible !important;
     }
-
+    
     .qr-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      width: 170px !important;
+      height: 170px !important;
+      max-width: none !important;
+      object-fit: contain !important;
+      display: block;
+      margin: 0 auto !important;
       border-radius: 8px;
     }
-
+    
     .bank-info {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-main);
       line-height: 1.6;
-      margin-bottom: 12px;
+      margin: 0 !important;
+      width: 100%;
     }
 
     .form-group {
@@ -621,10 +640,11 @@
   <div id="envelope-overlay">
     <div class="envelope-box">
       <div class="wedding-emblem">🕊️💍🌸</div>
-      <div><span class="side-pill">Thiệp mời cưới • Nhà Gái</span></div>
-      <div class="envelope-title">Thiệp mời cưới</div>
-      <div class="envelope-couple">Lâm Thị Quy &amp; Tô Hữu Bằng</div>
-      <p class="envelope-sub">Trân trọng kính mời bạn đến dự tiệc cưới Nhà Gái<br>17h00 • Ngày 26 tháng 12 năm 2026</p>
+      <div><span class="side-pill">Save the date</span></div>
+      <div class="envelope-title">Tô Hữu Bằng</div>
+      <div class="envelope-title">&amp</div>
+      <div class="envelope-title">Lâm Thị Quy</div>
+      <p class="envelope-sub">Trân trọng kính mời bạn đến dự tiệc cưới Nhà Trai<br>17h00 • Ngày 26 tháng 12 năm 2026</p>
       <button class="btn-open" onclick="openInvitation()">💌 Mở Thiệp Cưới</button>
     </div>
   </div>
@@ -635,33 +655,35 @@
   <div class="container">
     <!-- Hero Card -->
     <div class="card">
-      <span class="badge">✨ Thiệp mời cưới • Nhà Gái ✨</span>
+      <span class="badge">✨ Thiệp mời cưới • Nhà Trai ✨</span>
       <div class="main-heading">Thiệp mời cưới</div>
 
       <!-- Two Families Info -->
       <div class="family-grid">
         
         <div class="family-box">
-          <div class="family-side">Nhà Gái</div>
-          <div class="family-parents">Ông: <strong>Lâm Văn Thuận</strong></div>
-          <div class="family-parents">Bà: <strong>Đỗ Thị Hỏi</strong></div>
-          <div class="family-loc">Bình Gia, Lạng Sơn</div>
-        </div>
-        <div class="family-box">
           <div class="family-side">Nhà Trai</div>
           <div class="family-parents">Ông: <strong>Tô Văn Sáu</strong></div>
           <div class="family-parents">Bà: <strong>Phạm Thị Luyên</strong></div>
           <div class="family-loc">An Thành, Hải Phòng</div>
         </div>
+        <div class="family-box">
+          <div class="family-side">Nhà Gái</div>
+          <div class="family-parents">Ông: <strong>Lâm Văn Thuận</strong></div>
+          <div class="family-parents">Bà: <strong>Đỗ Thị Hỏi</strong></div>
+          <div class="family-loc">Bình Gia, Lạng Sơn</div>
+        </div>
         
       </div>
 
       <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 6px;">
-        Trân trọng báo tin Lễ Vu Quy của con chúng tôi
+        Trân trọng báo tin Lễ Thành Hôn của con chúng tôi
       </p>
 
       <div class="couple-names">
-        Lâm Thị Quy <span class="couple-amp">&amp;</span> Tô Hữu Bằng
+        <span>Hữu Bằng</span>
+        <span class="couple-amp">💍</span>
+        <span>Lâm Quy</span>
       </div>
 
       <p class="invite-quote">
@@ -704,9 +726,9 @@
     <div class="card">
       <h2 class="sec-title">Địa Điểm Tổ Chức</h2>
       <div class="venue-highlight">
-        <div class="venue-role">Tư Gia Nhà Gái</div>
-        <div class="venue-name">Cô Dâu Lâm Thị Quy</div>
-        <div class="venue-addr">📍 Bình Gia, Lạng Sơn</div>
+        <div class="venue-role">Tư Gia Nhà Trai</div>
+        <div class="venue-name">Chú Rể Hữu Bằng</div>
+        <div class="venue-addr">📍 Đội 8, Thôn Chuẩn Thừng, An Thành, Hải Phòng</div>
       </div>
 
       <div class="map-frame">
@@ -715,15 +737,15 @@
           height="100%"
           frameborder="0"
           style="border:0"
-          src="https://maps.google.com/maps?q=B%C3%ACnh%20Gia%2C%20L%E1%BA%A1ng%20S%C6%A1n&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=An%20Th%C3%A0nh%2C%20H%E1%BA%A3i%20Ph%C3%B2ng&t=&z=13&ie=UTF8&iwloc=&output=embed"
           allowfullscreen>
         </iframe>
       </div>
       <div class="btn-group">
-        <a class="btn-rose" href="https://www.google.com/maps/search/?api=1&query=B%C3%ACnh+Gia%2C+L%E1%BA%A1ng+S%C6%A1n" target="_blank" rel="noopener">
+        <a class="btn-rose" href="https://www.google.com/maps/search/?api=1&query=An+Th%C3%A0nh%2C+H%E1%BA%A3i+Ph%C3%B2ng" target="_blank" rel="noopener">
           🗺️ Mở Google Maps
         </a>
-        <button class="btn-outline" onclick="copyText('Bình Gia, Lạng Sơn', 'Đã sao chép địa chỉ Nhà Gái!')">
+        <button class="btn-outline" onclick="copyText('Đội 8, Thôn Chuẩn Thừng, An Thành, Hải Phòng', 'Đã sao chép địa chỉ Nhà Trai!')">
           📋 Sao Chép Địa Chỉ
         </button>
       </div>
@@ -737,16 +759,20 @@
       </p>
 
       <div class="qr-single-card">
-        <div class="qr-title">Mừng Cưới Cô Dâu</div>
+        <div class="qr-title">Mừng Cưới Chú Rể</div>
         <div class="qr-img-wrap">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=A65267&data=MungCuoi-CoDau-LamThiQuy" alt="Mừng Cưới Cô Dâu" />
-        </div>
+          <img 
+            src="qr.jpg" 
+            alt="Mã QR chuyển khoản" 
+            style="width: 115px; height: 115px; object-fit: contain;"
+            >
+          
         <div class="bank-info">
-          <strong>LÂM THỊ QUY</strong><br>
-          Ngân hàng: <span>Cập nhật tên NH</span><br>
-          STK: <strong id="stk-num" style="color: var(--rose-dark); letter-spacing: 0.5px;">9876543210</strong>
+          <strong>TO HUU BANG</strong><br>
+          Ngân hàng: <span>MB Bank</span><br>
+          STK: <strong id="stk-num" style="color: var(--rose-dark); letter-spacing: 0.5px;">0869375450</strong>
         </div>
-        <button class="btn-outline" style="padding: 8px 16px; font-size: 0.85rem;" onclick="copyText(document.getElementById('stk-num').textContent, 'Đã sao chép số tài khoản 9876543210!')">
+        <button class="btn-outline" style="padding: 8px 16px; font-size: 0.85rem;" onclick="copyText(document.getElementById('stk-num').textContent, 'Đã sao chép số tài khoản 0869375450!')">
           📋 Sao Chép Số Tài Khoản
         </button>
       </div>
@@ -764,7 +790,7 @@
           <label>Bạn sẽ tham dự chứ? 💍</label>
           <select id="guest-status" class="form-control">
             
-            <option value="Chắc chắn tham dự tiệc Nhà Gái 🌸">Chắc chắn tham dự tiệc Nhà Gái 🌸</option>
+            <option value="Chắc chắn tham dự tiệc Nhà Trai 🥂">Chắc chắn tham dự tiệc Nhà Trai 🥂</option>
             <option value="Đi cùng người thương ✨">Đi cùng người thương ✨</option>
             <option value="Gửi lời chúc mừng từ xa 💖">Gửi lời chúc mừng từ xa 💖</option>
     
@@ -784,9 +810,9 @@
         <div class="wish-item">
           <div class="wish-header">
             <span class="wish-author">Hội Bạn Thân 💕</span>
-            <span class="wish-tag">Tham dự Nhà Gái 🌸</span>
+            <span class="wish-tag">Tham dự Nhà Trai 🥂</span>
           </div>
-          <div class="wish-text">Chúc mừng hạnh phúc cô dâu Lâm Quy &amp; chú rể Hữu Bằng! Chúc cô dâu xinh đẹp luôn rạng rỡ và viên mãn bên tổ ấm mới nhé! 🕊️🌸</div>
+          <div class="wish-text">Chúc mừng hạnh phúc chú rể Hữu Bằng &amp; cô dâu Lâm Quy! Chúc hai bạn trăm năm tình viên mãn, sớm có tin vui nhé! 🕊️🥂</div>
         </div>
       </div>
     </div>
@@ -795,8 +821,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMP5WtVXPMF_12HewleaJWYQnCFVOUEsue9w3xSMECzU1GJzTtnVJojb50hdMKLgg/exec";
-    const SIDE_LABEL = "Nhà Gái";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweKDrukXMygg7VKa3nVxwYXfvbI8xb7rAUunVTpiGn3yBZ5vH_ejfcLEJWgHaHNGQr/exec";
+    const SIDE_LABEL = "Nhà Trai";
 
     // Floating Romantic Petals
     const floatingIcons = ['🌸', '💮', '🕊️', '💕', '✨', '🌷'];
@@ -858,13 +884,13 @@
         'VERSION:2.0',
         'PRODID:-//ThiepMoiCuoi//ToHuuBang-LamThiQuy//VI',
         'BEGIN:VEVENT',
-        'UID:wedding-bride-20261226-1700-v5@invite',
+        'UID:wedding-groom-20261226-1700-v5@invite',
         'DTSTAMP:20261206T230500Z',
         'DTSTART:20261226T100000Z',
         'DTEND:20261226T130000Z',
-        'SUMMARY:Thiệp mời cưới (Nhà Gái) - Lâm Thị Quy & Tô Hữu Bằng 💍',
-        'LOCATION:Bình Gia, Lạng Sơn',
-        'DESCRIPTION:Trân trọng kính mời bạn đến chung vui Lễ Vu Quy (Nhà Gái) lúc 17h00 ngày 26/12/2026!',
+        'SUMMARY:Thiệp mời cưới (Nhà Trai) - Tô Hữu Bằng & Lâm Thị Quy 💍',
+        'LOCATION:An Thành, Hải Phòng',
+        'DESCRIPTION:Trân trọng kính mời bạn đến chung vui Lễ Thành Hôn (Nhà Trai) lúc 17h00 ngày 26/12/2026!',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -873,7 +899,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Thiep-moi-cuoi-Nha-Gai-Lam-Quy-v5.ics';
+      a.download = 'Thiep-moi-cuoi-Nha-Trai-Huu-Bang-v5.ics';
       a.click();
       URL.revokeObjectURL(url);
       showToast('📅 Đã tải file lịch (.ics)!');
@@ -1021,81 +1047,38 @@
     animateConfetti();
 
     
-    // Giai điệu bài "Yes I Do" (911 & Đức Phúc) - Piano nhẹ nhàng
-    let audioCtx = null;
-    let isPlaying = false;
-    let melodyTimer = null;
+    // Phát bài hát "Yes I Do" (911 & Đức Phúc)
+let isPlaying = false;
 
-    const yesIDoMelody = [
-      [392.00, 340], [440.00, 340], [493.88, 340], [523.25, 680], [493.88, 340], [392.00, 720], [0, 220],
-      [440.00, 340], [493.88, 340], [523.25, 680], [493.88, 340], [392.00, 720], [0, 220],
-      [392.00, 320], [523.25, 340], [587.33, 340], [659.25, 660], [587.33, 340], [523.25, 340], [493.88, 420], [523.25, 860], [0, 260],
-      [523.25, 320], [587.33, 340], [659.25, 520], [587.33, 340], [523.25, 340], [493.88, 520], [440.00, 340], [392.00, 820], [0, 240],
-      [440.00, 340], [493.88, 340], [523.25, 640], [587.33, 340], [659.25, 680], [587.33, 340], [523.25, 950], [0, 420]
-    ];
-    let noteIdx = 0;
+// Thay 'yes-i-do.mp3' bằng đường dẫn hoặc link file nhạc của bạn
+const songAudio = new Audio('yes-i-do.mp3');
+songAudio.loop = true;   // Tự động phát lại khi hết bài
+songAudio.volume = 0.7;  // Âm lượng (từ 0.0 đến 1.0)
 
-    function playPianoTone(freq, durMs) {
-      if (!audioCtx || freq <= 0) return;
-      const now = audioCtx.currentTime;
-      const durSec = durMs / 1000;
-
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(freq, now);
-
-      osc2.type = 'triangle';
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const subGain = audioCtx.createGain();
-      subGain.gain.setValueAtTime(0.15, now);
-      osc2.connect(subGain);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.065, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec + 0.45);
-
-      osc1.connect(gain);
-      subGain.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + durSec + 0.48);
-      osc2.stop(now + durSec + 0.48);
-    }
-
-    function playNextNote() {
-      if (!isPlaying || !audioCtx) return;
-      const [freq, dur] = yesIDoMelody[noteIdx % yesIDoMelody.length];
-      noteIdx++;
-      playPianoTone(freq, dur);
-      melodyTimer = setTimeout(playNextNote, dur);
-    }
-
-    function startMusic() {
-      if (isPlaying) return;
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+function startMusic() {
+  if (isPlaying) return;
+  songAudio.play()
+    .then(() => {
       isPlaying = true;
       document.getElementById('music-toggle').textContent = '🎵 Yes I Do: Bật';
-      playNextNote();
-    }
+    })
+    .catch((err) => {
+      console.error("Không thể phát nhạc (kiểm tra đường dẫn file hoặc quyền tự động phát):", err);
+    });
+}
 
-    function stopMusic() {
-      isPlaying = false;
-      clearTimeout(melodyTimer);
-      document.getElementById('music-toggle').textContent = '🎵 Yes I Do: Tắt';
-    }
+function stopMusic() {
+  songAudio.pause();
+  // Nếu muốn tắt nhạc xong lần sau bật lại từ đầu bài thì mở comment dòng dưới:
+  // songAudio.currentTime = 0; 
+  isPlaying = false;
+  document.getElementById('music-toggle').textContent = '🎵 Yes I Do: Tắt';
+}
 
-    function toggleMusic() {
-      if (isPlaying) stopMusic();
-      else startMusic();
-    }
-
+function toggleMusic() {
+  if (isPlaying) stopMusic();
+  else startMusic();
+}
   </script>
 </body>
 </html>
