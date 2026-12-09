@@ -277,13 +277,16 @@
       line-height: 1.25;
       display: flex;
       flex-direction: column;              /* Tách thành 3 dòng dọc */
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 4px;
-      margin: 14px 0;
+      width: 100%;
+      max-width: 280px; /* Độ rộng khung tên để 2 tên lệch nhau vừa vặn, đẹp mắt */
+      margin: 14px auto;
+      gap: 2px;
     }
-
+    .couple-names span:first-child {
+      align-self: flex-start;
+      text-align: left;
+    }
+    
     @media (max-width: 560px) {
       .couple-names {
         font-size: 2.55rem;
@@ -291,10 +294,15 @@
     }
 
     .couple-amp {
-      display: block;
-      font-size: 1.8rem; /* Chỉnh kích thước biểu tượng hoặc chữ & ở giữa */
+      align-self: center;
+      text-align: center;
+      font-size: 1.8rem;
       line-height: 1;
       margin: 2px 0;
+    }
+    .couple-names span:last-child {
+      align-self: flex-end;
+      text-align: right;
     }
 
     .invite-quote {
@@ -644,7 +652,7 @@
       <div class="envelope-title">Tô Hữu Bằng</div>
       <div class="envelope-title">&amp</div>
       <div class="envelope-title">Lâm Thị Quy</div>
-      <p class="envelope-sub">Trân trọng kính mời bạn đến dự tiệc cưới Nhà Gái<br>16h00 • Ngày 23 tháng 12 năm 2026</p>
+      <p class="envelope-sub">Trân trọng kính mời bạn đến dự tiệc cưới Nhà Gái<br>17h00 • Ngày 23 tháng 12 năm 2026</p>
       <button class="btn-open" onclick="openInvitation()">💌 Mở Thiệp Cưới</button>
     </div>
   </div>
@@ -677,14 +685,14 @@
       </div>
 
       <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 6px;">
-        Trân trọng báo tin Lễ Vu Quy của con chúng tôi
+        Trân trọng báo tin Lễ Vu Quy của chúng tôi
       </p>
 
       <div class="couple-names">
         <span>Hữu Bằng</span>
-        <span class="couple-amp">💍</span>
+        <span class="couple-amp">💕</span>
         <span>Lâm Quy</span>
-      </div>
+</div>
 
       <p class="invite-quote">
         “Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.<br>
