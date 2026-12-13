@@ -18,6 +18,57 @@
       --text-main: #4A3B3E;
       --text-muted: #856E73;
     }
+    /* Khung 1 ảnh đầu thiệp */
+.hero-photo-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 14px auto 18px !important;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--rose-border, #ebc2cc);
+  box-shadow: 0 8px 20px rgba(158, 71, 93, 0.12);
+  box-sizing: border-box;
+}
+
+.hero-photo-wrap img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 400px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Khung 2 ảnh cuối thiệp xếp song song gọn trong thẻ */
+.footer-gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: 12px;
+  box-sizing: border-box;
+}
+
+.footer-photo-item {
+  width: 100% !important;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--rose-border, #ebc2cc);
+  box-shadow: 0 6px 16px rgba(158, 71, 93, 0.08);
+  aspect-ratio: 3 / 4;
+  box-sizing: border-box;
+}
+
+.footer-photo-item img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
 
     * {
       box-sizing: border-box;
